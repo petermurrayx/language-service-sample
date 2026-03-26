@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  talk:
+    build: .
+    container_name: mic-talk
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - URL_PREFIX=/talk
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:5000/talk/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
